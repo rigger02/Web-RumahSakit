@@ -1,0 +1,73 @@
+*{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --primary:#0B5EA8;--primary-dark:#083F72;--accent:#00B8A0;
+      --danger:#D85A30;--success:#1D9E75;
+      --bg:#F7F9FC;--white:#fff;--text:#1A2035;--muted:#5C6880;
+      --border:#D0D9E8;
+    }
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .page-header{background:var(--primary-dark);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:12px}
+    .page-header h1{font-size:18px;font-weight:600}
+    .page-header p{font-size:12px;opacity:.75;margin-top:2px}
+    .container{max-width:760px;margin:32px auto;padding:0 16px}
+    .card{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:28px;margin-bottom:20px}
+    .card-title{font-size:15px;font-weight:600;color:var(--primary-dark);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-group{display:flex;flex-direction:column;gap:5px}
+    .form-group.full{grid-column:1/-1}
+    label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+    label .req{color:var(--danger)}
+    input,select,textarea{
+      border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;
+      font-size:14px;font-family:inherit;color:var(--text);background:var(--white);
+      outline:none;transition:border .2s,box-shadow .2s;width:100%;
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(11,94,168,.1)}
+    input.error,select.error,textarea.error{border-color:var(--danger)}
+    .error-msg{font-size:11px;color:var(--danger);display:none;margin-top:2px}
+    .error-msg.show{display:block}
+    textarea{resize:vertical;min-height:80px}
+    .step-indicator{display:flex;gap:0;margin-bottom:28px}
+    .step{flex:1;text-align:center;position:relative}
+    .step-num{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin:0 auto 6px;background:var(--white);color:var(--muted);transition:all .3s}
+    .step.active .step-num{background:var(--primary);border-color:var(--primary);color:#fff}
+    .step.done .step-num{background:var(--success);border-color:var(--success);color:#fff}
+    .step-label{font-size:11px;color:var(--muted)}
+    .step.active .step-label{color:var(--primary);font-weight:600}
+    .step::after{content:'';position:absolute;top:16px;left:calc(50% + 16px);width:calc(100% - 32px);height:2px;background:var(--border)}
+    .step:last-child::after{display:none}
+    .step.done::after{background:var(--success)}
+    .btn{padding:11px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-primary:hover{background:var(--primary-dark)}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+    .btn-outline{background:var(--white);color:var(--primary);border:1.5px solid var(--primary)}
+    .btn-outline:hover{background:var(--primary);color:#fff}
+    .btn-success{background:var(--success);color:#fff}
+    .btn-row{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+    .jadwal-list{display:grid;gap:10px}
+    .jadwal-item{border:1.5px solid var(--border);border-radius:8px;padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all .2s}
+    .jadwal-item:hover:not(.disabled){border-color:var(--primary);background:#EEF4FB}
+    .jadwal-item.selected{border-color:var(--primary);background:#EEF4FB}
+    .jadwal-item.disabled{opacity:.5;cursor:not-allowed;background:#F3F3F3}
+    .jadwal-info strong{font-size:14px}
+    .jadwal-info span{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+    .kuota-badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+    .kuota-badge.ok{background:#E1F5EE;color:#0F6E56}
+    .kuota-badge.penuh{background:#FAEEDA;color:#854F0B}
+    .kuota-badge.habis{background:#FCEBEB;color:#A32D2D}
+    .summary-table{width:100%;border-collapse:collapse}
+    .summary-table tr td{padding:8px 0;font-size:14px;border-bottom:1px solid var(--border)}
+    .summary-table tr:last-child td{border-bottom:none}
+    .summary-table td:first-child{color:var(--muted);width:40%}
+    .summary-table td:last-child{font-weight:500}
+    .alert{padding:14px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none}
+    .alert.show{display:block}
+    .alert-danger{background:#FCEBEB;color:#A32D2D;border:1px solid #F09595}
+    .alert-success{background:#E1F5EE;color:#085041;border:1px solid #5DCAA5}
+    .success-card{text-align:center;padding:32px 20px}
+    .success-icon{width:72px;height:72px;background:#E1F5EE;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px}
+    .kode-booking{font-size:28px;font-weight:700;color:var(--primary-dark);letter-spacing:2px;margin:12px 0}
+    .antrian-badge{display:inline-block;background:var(--primary);color:#fff;border-radius:8px;padding:8px 20px;font-size:15px;font-weight:600;margin:8px 0 20px}
+    .loading{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+    @media(max-width:520px){.form-grid{grid-template-columns:1fr}.step-label{display:none}}
